@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects · Blacklotus89898</title>
+<meta name="description" content="Index of public projects on GitHub: homelab platform, AI agents, security, systems and games.">
+<link rel="canonical" href="https://blacklotus89898.github.io/Portfolio/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Inter;src:url(fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Inter Tight";src:url(fonts/inter-tight.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16191c);--grey:light-dark(#d5dbe0,#23282d);--ink:light-dark(#111,#f2f4f5);--soft:light-dark(#434b52,#b4bdc4);--line:light-dark(#111,#5c666e);--red:#d9200f;--mark:#e8251a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif}
+h1,h2,h3,p,ul{margin:0}
+ul{padding:0;list-style:none}
+h1,h2,h3,.brand{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:650;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(36px,5vw,56px);line-height:1.05}
+h2{font-size:clamp(26px,3vw,36px);line-height:1.1}
+h3{font-size:20px;line-height:1.25;letter-spacing:-.01em}
+a{color:inherit;text-underline-offset:4px}
+h3 a{text-decoration-thickness:2px;text-decoration-color:var(--mark)}
+h3 a:hover{text-decoration-thickness:4px}
+:focus-visible{outline:3px solid var(--mark);outline-offset:3px}
+.skip{position:absolute;left:-999px;background:#fff;color:#000;padding:12px;z-index:9}
+.skip:focus{left:12px;top:12px}
+.wrap{padding-inline:max(5vw,18px,calc((100vw - 1200px)/2))}
+.top{display:flex;flex-wrap:wrap;gap:4px 26px;justify-content:space-between;align-items:center;padding-block:14px;background:var(--grey)}
+.brand{font-size:21px;text-decoration:none}
+nav{display:flex;gap:4px 22px;flex-wrap:wrap}
+nav a{text-decoration:none;padding-block:10px}
+nav a:hover{text-decoration:underline}
+.hero{background:var(--grey);padding-block:clamp(28px,4vw,56px) clamp(40px,5vw,72px)}
+.hero p{font-size:19px;margin-top:20px;max-width:36em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-block;background:var(--red);color:#fff;font-weight:650;text-decoration:none;padding:12px 22px;border-radius:4px;border:2px solid var(--red)}
+.btn:hover{background:#a8170a;border-color:#a8170a}
+.line{background:none;color:inherit;border-color:currentColor}
+.line:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+section{padding-block:clamp(36px,5vw,64px);border-top:1px solid var(--grey)}
+section>p{color:var(--soft);margin-top:8px;max-width:40em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:28px 36px;margin-top:28px}
+.grid li{border-top:2px solid var(--line);padding-top:14px}
+.grid p{color:var(--soft);margin-top:6px;font-size:16px}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--soft);margin-top:10px}
+footer{background:var(--grey);padding-block:28px;font-size:15px;color:var(--soft)}
+footer a{color:var(--ink)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top wrap">
+  <a class="brand" href="./">Blacklotus89898</a>
+  <nav aria-label="Main">
+    <a href="#platform">Platform</a>
+    <a href="#ai">AI</a>
+    <a href="#security">Security</a>
+    <a href="#systems">Systems</a>
+    <a href="#apps">Apps and games</a>
+  </nav>
+</header>
+<main id="main">
+  <div class="hero wrap">
+    <h1>Project index</h1>
+    <p>The public code behind my work in SRE, platform engineering, AI and security. Most of it runs on my own homelab. For my experience and contact, see the portfolio.</p>
+    <div class="cta">
+      <a class="btn" href="https://portfolio.blacklotus89898.ca/">Portfolio</a>
+      <a class="btn line" href="https://blacklotus89898.ca/">Lotus Home Cloud</a>
+      <a class="btn line" href="https://github.com/Blacklotus89898?tab=repositories">All repositories</a>
+    </div>
+  </div>
+
+  <section id="platform" class="wrap">
+    <h2>Platform and SRE</h2>
+    <p>A k3s homelab run like production: GitOps, pipelines, incident evidence and runbooks.</p>
+    <ul class="grid">
+      <li><h3><a href="https://github.com/Blacklotus89898/Homelab">Homelab</a></h3>
+        <p>GitOps homelab on k3s: ArgoCD app-of-apps, Istio Gateway API, VictoriaMetrics, sealed secrets, Backstage, ADRs and a bare-metal rebuild guide.</p>
+        <span class="tag">Kubernetes · GitOps</span></li>
+      <li><h3><a href="https://github.com/Blacklotus89898/Petal">Petal</a></h3>
+        <p>Homelab pipeline orchestrator: schedules, dedups and records repo-native YAML pipelines that run as plain Docker containers.</p>
+        <span class="tag">Go · CI</span></li>
+      <li><h3><a href="https://github.com/Blacklotus89898/Warden">Warden</a></h3>
+        <p>Read-only incident investigator for the homelab: evidence bundles for every alert, plus a live status map of the cluster.</p>
+        <span class="tag">Go · Observability</span></li>
+      <li><h3><a href="https://github.com/Blacklotus89898/lotus-sites">lotus-sites</a></h3>
+        <p>Startup site and portfolio for blacklotus89898.ca: two static pages on Cloudflare.</p>
+        <span class="tag">HTML · Cloudflare</span></li>
+    </ul>
+  </section>
+
+  <section id="ai" class="wrap">
+    <h2>AI with a hand on the brake</h2>
+    <p>Agents and tools where a human or a deterministic check has the last word.</p>
+    <ul class="grid">
+      <li><h3><a href="https://github.com/Blacklotus89898/Tulip">Tulip</a></h3>
+        <p>Human-approved trading agent: rules and Claude propose, a deterministic risk gate disposes, nothing trades without a thumbs-up.</p>
+        <span class="tag">Go · Agents</span></li>
+      <li><h3><a href="https://github.com/Blacklotus89898/DaVinci">DaVinci</a></h3>
+        <p>Markdown knowledge base with hybrid search (FTS5 + Ollama vectors), served as an MCP server for AI assistants.</p>
+        <span class="tag">Go · MCP</span></li>
+    </ul>
+  </section>
+
+  <section id="security" class="wrap">
+    <h2>Security</h2>
+    <ul class="grid">
+      <li><h3><a href="https://github.com/Blacklotus89898/Oscar">Oscar</a></h3>
+        <p>OSCP study knowledge base and a terminal workspace CLI for authorized labs (HTB, PG, TryHackMe).</p>
+        <span class="tag">Go · Offensive security</span></li>
+    </ul>
+  </section>
+
+  <section id="systems" class="wrap">
+    <h2>Close to the metal</h2>
+    <ul class="grid">
+      <li><h3><a href="https://github.com/Blacklotus89898/InHouseROS">InHouseROS</a></h3>
+        <p>Custom implementation of Robot Operating System using C++.</p>
+        <span class="tag">C++ · Robotics</span></li>
+      <li><h3><a href="https://github.com/Blacklotus89898/ihrs-demo-robot">ihrs-demo-robot</a></h3>
+        <p>A simulated robot made of separate programs that talk through shared memory with InHouseROS (C++20).</p>
+        <span class="tag">C++20 · IPC</span></li>
+      <li><h3><a href="https://github.com/Blacklotus89898/Cezar">Cezar</a></h3>
+        <p>Embedded systems C/C++ practice: 27 test-driven exercises, a debugging lab, a capstone and a C++ mastery track.</p>
+        <span class="tag">C · C++ · Embedded</span></li>
+    </ul>
+  </section>
+
+  <section id="apps" class="wrap">
+    <h2>Apps and games</h2>
+    <ul class="grid">
+      <li><h3><a href="https://github.com/Blacklotus89898/Sprout">Sprout</a></h3>
+        <p>Language-learning platform for Mandarin, Cantonese and Spanish: read, mine words, review, speak.</p>
+        <span class="tag">TypeScript</span></li>
+      <li><h3><a href="https://github.com/Blacklotus89898/Burrow">Burrow</a></h3>
+        <p>A 2D digging and building game for friends, in the browser.</p>
+        <span class="tag">TypeScript · Game</span></li>
+      <li><h3><a href="https://github.com/Blacklotus89898/campus-game">campus-game</a></h3>
+        <p>An indie game built with Godot.</p>
+        <span class="tag">GDScript · Game</span></li>
+    </ul>
+  </section>
+</main>
+<footer class="wrap">
+  <p><a href="https://portfolio.blacklotus89898.ca/">portfolio.blacklotus89898.ca</a> · <a href="https://blacklotus89898.ca/">blacklotus89898.ca</a> · <a href="https://github.com/Blacklotus89898">GitHub</a></p>
+</footer>
+</body>
+</html>
