@@ -6,6 +6,14 @@
 <title>Projects · Blacklotus89898</title>
 <meta name="description" content="Index of public projects on GitHub: homelab platform, AI agents, security, systems and games.">
 <link rel="canonical" href="https://blacklotus89898.github.io/Portfolio/">
+<meta property="og:title" content="Project index · Blacklotus89898">
+<meta property="og:description" content="Public projects: homelab platform, AI agents, security, systems and games.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://blacklotus89898.github.io/Portfolio/">
+<meta property="og:image" content="https://blacklotus89898.github.io/Portfolio/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <style>
 @font-face{font-family:Inter;src:url(fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
@@ -62,6 +70,21 @@ section>p{color:var(--soft);margin-top:8px;max-width:40em}
 
 .grid p{color:var(--soft);margin-top:6px;font-size:16px}
 .tag{display:inline-block;font-size:13px;font-weight:600;color:var(--soft);margin-top:10px}
+.top{position:sticky;top:0;z-index:10}
+html{scroll-padding-top:72px}
+.center{object-position:center!important}
+.filters{border:0;margin:0;padding-block:18px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-bottom:1px solid var(--grey)}
+.filters legend{float:left;margin-right:6px;font-weight:600;color:var(--soft);font-size:15px}
+.filters input{position:absolute;opacity:0;width:1px;height:1px}
+.filters label{cursor:pointer;font-size:15px;font-weight:600;padding:6px 14px;border:2px solid var(--line);border-radius:999px;user-select:none}
+.filters label:hover{border-color:var(--red)}
+.filters input:checked+label{background:var(--red);border-color:var(--red);color:#fff}
+.filters input:focus-visible+label{outline:3px solid var(--mark);outline-offset:2px}
+.filters label[for=f-go]{margin-left:14px}
+main:has(#f-platform:checked) section:not(#platform),main:has(#f-ai:checked) section:not(#ai),main:has(#f-security:checked) section:not(#security),main:has(#f-systems:checked) section:not(#systems),main:has(#f-apps:checked) section:not(#apps){display:none}
+main:has(#f-go:checked) .grid>li:not(.go),main:has(#f-cpp:checked) .grid>li:not(.cpp),main:has(#f-ts:checked) .grid>li:not(.ts){display:none}
+main:has(#f-go:checked) section:not(:has(li.go)),main:has(#f-cpp:checked) section:not(:has(li.cpp)),main:has(#f-ts:checked) section:not(:has(li.ts)){display:none}
+@media(max-width:600px){.filters label[for=f-go]{margin-left:0}}
 footer{background:var(--grey);padding-block:28px;font-size:15px;color:var(--soft)}
 footer a{color:var(--ink)}
 </style>
@@ -89,6 +112,8 @@ footer a{color:var(--ink)}
     </div>
   </div>
 
+  <fieldset class="filters wrap"><legend>Show</legend><input type="radio" name="f" id="f-all" checked><label for="f-all">All</label><input type="radio" name="f" id="f-platform"><label for="f-platform">Platform</label><input type="radio" name="f" id="f-ai"><label for="f-ai">AI</label><input type="radio" name="f" id="f-security"><label for="f-security">Security</label><input type="radio" name="f" id="f-systems"><label for="f-systems">Systems</label><input type="radio" name="f" id="f-apps"><label for="f-apps">Apps and games</label><input type="radio" name="f" id="f-go"><label for="f-go">Go</label><input type="radio" name="f" id="f-cpp"><label for="f-cpp">C++</label><input type="radio" name="f" id="f-ts"><label for="f-ts">TypeScript</label></fieldset>
+
   <section id="platform" class="wrap">
     <h2>Platform and SRE</h2>
     <p>A k3s homelab run like production: GitOps, pipelines, incident evidence and runbooks.</p>
@@ -96,10 +121,10 @@ footer a{color:var(--ink)}
       <li><figure class="media flow" aria-label="How a change reaches the cluster"><ol><li><b>Git commit</b><span>the repo is the source of truth</span></li><li><b>ArgoCD</b><span>app-of-apps syncs the cluster</span></li><li><b>k3s + Istio Gateway API</b><span>services, sealed secrets</span></li><li class=hot><b>VictoriaMetrics + alerts</b><span>alertmanager webhook to Warden</span></li></ol></figure><h3><a href="https://github.com/Blacklotus89898/Homelab">Homelab</a></h3>
         <p>GitOps homelab on k3s: ArgoCD app-of-apps, Istio Gateway API, VictoriaMetrics, sealed secrets, Backstage, ADRs and a bare-metal rebuild guide.</p>
         <span class="tag">Kubernetes · GitOps</span></li>
-      <li><figure class="media"><img src="img/petal.webp" alt="Petal console: pipeline cards with recent results and a table of runs" width="800" height="500" loading="lazy"></figure><h3><a href="https://github.com/Blacklotus89898/Petal">Petal</a></h3>
+      <li class="go"><figure class="media"><img src="img/petal.webp" alt="Petal console: pipeline cards with recent results and a table of runs" width="800" height="500" loading="lazy"></figure><h3><a href="https://github.com/Blacklotus89898/Petal">Petal</a></h3>
         <p>Homelab pipeline orchestrator: schedules, dedups and records repo-native YAML pipelines that run as plain Docker containers.</p>
         <span class="tag">Go · CI</span></li>
-      <li><figure class="media"><img src="img/warden.webp" alt="Warden status map: cluster nodes, namespaces and the failing front door" width="800" height="500" loading="lazy"></figure><h3><a href="https://github.com/Blacklotus89898/Warden">Warden</a></h3>
+      <li class="go"><figure class="media"><img src="img/warden.webp" alt="Warden status map: cluster nodes, namespaces and the failing front door" width="800" height="500" loading="lazy"></figure><h3><a href="https://github.com/Blacklotus89898/Warden">Warden</a></h3>
         <p>Read-only incident investigator for the homelab: evidence bundles for every alert, plus a live status map of the cluster.</p>
         <span class="tag">Go · Observability</span></li>
       <li><figure class="media flow" aria-label="How the sites ship"><ol><li><b>Static HTML</b><span>two sites, one repo</span></li><li><b>check.py</b><span>runs before every publish</span></li><li class=hot><b>Cloudflare Workers</b><span>blacklotus89898.ca + portfolio</span></li></ol></figure><h3><a href="https://github.com/Blacklotus89898/lotus-sites">lotus-sites</a></h3>
@@ -112,10 +137,10 @@ footer a{color:var(--ink)}
     <h2>AI with a hand on the brake</h2>
     <p>Agents and tools where a human or a deterministic check has the last word.</p>
     <ul class="grid">
-      <li><figure class="media flow" aria-label="How a trade happens"><ol><li><b>Observe</b><span>portfolio + watchlist on a schedule</span></li><li><b>Rules + Claude</b><span>targets and proposals</span></li><li><b>Thorn risk gate</b><span>allowlist, caps, loss limit, kill switch</span></li><li class=hot><b>Your thumbs-up</b><span>approve or decline on the phone</span></li></ol></figure><h3><a href="https://github.com/Blacklotus89898/Tulip">Tulip</a></h3>
+      <li class="go"><figure class="media flow" aria-label="How a trade happens"><ol><li><b>Observe</b><span>portfolio + watchlist on a schedule</span></li><li><b>Rules + Claude</b><span>targets and proposals</span></li><li><b>Thorn risk gate</b><span>allowlist, caps, loss limit, kill switch</span></li><li class=hot><b>Your thumbs-up</b><span>approve or decline on the phone</span></li></ol></figure><h3><a href="https://github.com/Blacklotus89898/Tulip">Tulip</a></h3>
         <p>Human-approved trading agent: rules and Claude propose, a deterministic risk gate disposes, nothing trades without a thumbs-up.</p>
         <span class="tag">Go · Agents</span></li>
-      <li><figure class="media flow" aria-label="How knowledge is found"><ol><li><b>Markdown in docs/</b><span>runbooks, solutions, one-liners</span></li><li><b>Hybrid search</b><span>FTS5 keywords + Ollama vectors</span></li><li class=hot><b>MCP server</b><span>6 tools for AI assistants</span></li></ol></figure><h3><a href="https://github.com/Blacklotus89898/DaVinci">DaVinci</a></h3>
+      <li class="go"><figure class="media flow" aria-label="How knowledge is found"><ol><li><b>Markdown in docs/</b><span>runbooks, solutions, one-liners</span></li><li><b>Hybrid search</b><span>FTS5 keywords + Ollama vectors</span></li><li class=hot><b>MCP server</b><span>6 tools for AI assistants</span></li></ol></figure><h3><a href="https://github.com/Blacklotus89898/DaVinci">DaVinci</a></h3>
         <p>Markdown knowledge base with hybrid search (FTS5 + Ollama vectors), served as an MCP server for AI assistants.</p>
         <span class="tag">Go · MCP</span></li>
     </ul>
@@ -124,7 +149,7 @@ footer a{color:var(--ink)}
   <section id="security" class="wrap">
     <h2>Security</h2>
     <ul class="grid">
-      <li><figure class="media flow" aria-label="How a lab session runs"><ol><li><b>Knowledge base</b><span>OSCP+ and PEN-200 notes</span></li><li><b>oscar CLI</b><span>one folder per engagement, scope enforced</span></li><li class=hot><b>Logged session</b><span>every command logged, report draft</span></li></ol></figure><h3><a href="https://github.com/Blacklotus89898/Oscar">Oscar</a></h3>
+      <li class="go"><figure class="media flow" aria-label="How a lab session runs"><ol><li><b>Knowledge base</b><span>OSCP+ and PEN-200 notes</span></li><li><b>oscar CLI</b><span>one folder per engagement, scope enforced</span></li><li class=hot><b>Logged session</b><span>every command logged, report draft</span></li></ol></figure><h3><a href="https://github.com/Blacklotus89898/Oscar">Oscar</a></h3>
         <p>OSCP study knowledge base and a terminal workspace CLI for authorized labs (HTB, PG, TryHackMe).</p>
         <span class="tag">Go · Offensive security</span></li>
     </ul>
@@ -133,13 +158,13 @@ footer a{color:var(--ink)}
   <section id="systems" class="wrap">
     <h2>Close to the metal</h2>
     <ul class="grid">
-      <li><figure class="media flow" aria-label="How the parts talk"><ol><li><b>Separate programs</b><span>each part of a robot is its own process</span></li><li><b>Shared memory</b><span>messages without a network hop</span></li><li class=hot><b>C++ library</b><span>a custom take on ROS</span></li></ol></figure><h3><a href="https://github.com/Blacklotus89898/InHouseROS">InHouseROS</a></h3>
+      <li class="cpp"><figure class="media flow" aria-label="How the parts talk"><ol><li><b>Separate programs</b><span>each part of a robot is its own process</span></li><li><b>Shared memory</b><span>messages without a network hop</span></li><li class=hot><b>C++ library</b><span>a custom take on ROS</span></li></ol></figure><h3><a href="https://github.com/Blacklotus89898/InHouseROS">InHouseROS</a></h3>
         <p>Custom implementation of Robot Operating System using C++.</p>
         <span class="tag">C++ · Robotics</span></li>
-      <li><figure class="media"><img style="object-position:center" src="img/demo-robot.gif" alt="Simulated robot mapping a room with lidar and planning around obstacles" width="800" height="500" loading="lazy"></figure><h3><a href="https://github.com/Blacklotus89898/ihrs-demo-robot">ihrs-demo-robot</a></h3>
+      <li class="cpp"><figure class="media"><picture><source srcset="img/demo-robot-still.png" media="(prefers-reduced-motion: reduce)"><img class="center" src="img/demo-robot.gif" alt="Simulated robot mapping a room with lidar and planning around obstacles" width="800" height="500" loading="lazy"></picture></figure><h3><a href="https://github.com/Blacklotus89898/ihrs-demo-robot">ihrs-demo-robot</a></h3>
         <p>A simulated robot made of separate programs that talk through shared memory with InHouseROS (C++20).</p>
         <span class="tag">C++20 · IPC</span></li>
-      <li><figure class="media flow" aria-label="How an exercise works"><ol><li><b>Read the header</b><span>the comment is the lesson</span></li><li><b>Fill the TODOs</b><span>27 exercises</span></li><li><b>Pass the tests</b><span>264 tests, ASan, UBSan, TSan</span></li><li class=hot><b>Debug lab + capstone</b><span>9 broken programs to fix</span></li></ol></figure><h3><a href="https://github.com/Blacklotus89898/Cezar">Cezar</a></h3>
+      <li class="cpp"><figure class="media flow" aria-label="How an exercise works"><ol><li><b>Read the header</b><span>the comment is the lesson</span></li><li><b>Fill the TODOs</b><span>27 exercises</span></li><li><b>Pass the tests</b><span>264 tests, ASan, UBSan, TSan</span></li><li class=hot><b>Debug lab + capstone</b><span>9 broken programs to fix</span></li></ol></figure><h3><a href="https://github.com/Blacklotus89898/Cezar">Cezar</a></h3>
         <p>Embedded systems C/C++ practice: 27 test-driven exercises, a debugging lab, a capstone and a C++ mastery track.</p>
         <span class="tag">C · C++ · Embedded</span></li>
     </ul>
@@ -148,10 +173,10 @@ footer a{color:var(--ink)}
   <section id="apps" class="wrap">
     <h2>Apps and games</h2>
     <ul class="grid">
-      <li><figure class="media flow" aria-label="The learning loop"><ol><li><b>Read</b><span>real text, word-by-word translation</span></li><li><b>Mine</b><span>words into cards</span></li><li><b>Review</b><span>spaced repetition</span></li><li class=hot><b>Speak</b><span>pronunciation, tones, conversation</span></li></ol></figure><h3><a href="https://github.com/Blacklotus89898/Sprout">Sprout</a></h3>
+      <li class="go ts"><figure class="media flow" aria-label="The learning loop"><ol><li><b>Read</b><span>real text, word-by-word translation</span></li><li><b>Mine</b><span>words into cards</span></li><li><b>Review</b><span>spaced repetition</span></li><li class=hot><b>Speak</b><span>pronunciation, tones, conversation</span></li></ol></figure><h3><a href="https://github.com/Blacklotus89898/Sprout">Sprout</a></h3>
         <p>Language-learning platform for Mandarin, Cantonese and Spanish: read, mine words, review, speak.</p>
-        <span class="tag">TypeScript</span></li>
-      <li><figure class="media"><img src="img/burrow.webp" alt="Burrow: a pixel character on grassy hills with trees and a block toolbar" width="800" height="500" loading="lazy"></figure><h3><a href="https://github.com/Blacklotus89898/Burrow">Burrow</a></h3>
+        <span class="tag">Go · TypeScript</span></li>
+      <li class="ts"><figure class="media"><img src="img/burrow.webp" alt="Burrow: a pixel character on grassy hills with trees and a block toolbar" width="800" height="500" loading="lazy"></figure><h3><a href="https://github.com/Blacklotus89898/Burrow">Burrow</a></h3>
         <p>A 2D digging and building game for friends, in the browser.</p>
         <span class="tag">TypeScript · Game</span></li>
       <li><figure class="media tile" aria-hidden="true"><b>Godot</b><span>GDScript · MIT</span></figure><h3><a href="https://github.com/Blacklotus89898/campus-game">campus-game</a></h3>
@@ -161,7 +186,7 @@ footer a{color:var(--ink)}
   </section>
 </main>
 <footer class="wrap">
-  <p><a href="https://portfolio.blacklotus89898.ca/">portfolio.blacklotus89898.ca</a> · <a href="https://blacklotus89898.ca/">blacklotus89898.ca</a> · <a href="https://github.com/Blacklotus89898">GitHub</a></p>
+  <p>Updated December 2026 · <a href="https://portfolio.blacklotus89898.ca/">portfolio.blacklotus89898.ca</a> · <a href="https://blacklotus89898.ca/">blacklotus89898.ca</a> · <a href="https://github.com/Blacklotus89898">GitHub</a></p>
 </footer>
 </body>
 </html>
