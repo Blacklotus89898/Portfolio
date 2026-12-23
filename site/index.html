@@ -85,6 +85,51 @@ main:has(#f-platform:checked) section:not(#platform),main:has(#f-ai:checked) sec
 main:has(#f-go:checked) .grid>li:not(.go),main:has(#f-cpp:checked) .grid>li:not(.cpp),main:has(#f-ts:checked) .grid>li:not(.ts){display:none}
 main:has(#f-go:checked) section:not(:has(li.go)),main:has(#f-cpp:checked) section:not(:has(li.cpp)),main:has(#f-ts:checked) section:not(:has(li.ts)){display:none}
 @media(max-width:600px){.filters label[for=f-go]{margin-left:0}}
+
+/* layout: sidebar + content */
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(24px,3vw,48px);align-items:start}
+.side{position:sticky;top:76px;max-height:calc(100vh - 92px);overflow:auto;padding-block:28px 20px}
+.sidebox>summary{display:none}
+.search label,.filters legend,.toc-h{display:block;font-weight:650;font-size:14px;color:var(--soft);text-transform:uppercase;letter-spacing:.04em;margin:0 0 8px}
+.search input{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:2px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.search input:focus{outline:3px solid var(--mark);outline-offset:1px}
+.side .filters{flex-direction:row;padding:0;margin-top:22px;border:0}
+.side .filters legend{float:none;width:100%}
+.side .filters label{font-size:14px;padding:5px 12px}
+.side .filters label[for=f-go]{margin-left:0}
+.count{font-size:14px;color:var(--soft);margin-top:12px}
+.toc{display:flex;flex-direction:column;gap:2px;margin-top:22px;border-left:2px solid var(--grey);padding-left:12px}
+.toc a{text-decoration:none;padding:5px 0;font-size:15px}
+.toc a:hover{color:var(--red)}
+.content section{padding-inline:0}
+.content section:first-of-type,.empty+section{border-top:0}
+.empty{margin-top:32px;padding:18px;border:2px dashed var(--line);border-radius:6px}
+.linkbtn{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+[hidden]{display:none!important}
+.grid>li.hit{outline:3px solid var(--mark);outline-offset:8px;border-radius:4px}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr);gap:0}.side{position:static;max-height:none;padding-block:16px 0}.sidebox>summary{display:list-item;cursor:pointer;font-weight:650;padding:8px 0}.toc{display:none}}
+/* chat */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.chat-fab{position:fixed;right:20px;bottom:20px;z-index:20;background:var(--red);color:#fff;border:0;border-radius:999px;padding:13px 20px;font:650 16px Inter,system-ui,sans-serif;box-shadow:0 6px 20px rgb(0 0 0/.25);cursor:pointer}
+.chat-fab:hover{background:#a8170a}
+.chat{position:fixed;right:20px;bottom:20px;z-index:21;width:min(400px,calc(100vw - 24px));height:min(560px,calc(100vh - 40px));display:flex;flex-direction:column;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:10px;box-shadow:0 12px 40px rgb(0 0 0/.35);padding:0;border-top:2px solid var(--line)}
+.chat-top{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:var(--grey);border-radius:8px 8px 0 0}
+.chat-top h2{font-size:18px}
+.chat-x{background:none;border:0;font-size:26px;line-height:1;color:inherit;cursor:pointer;padding:0 4px}
+.chat-log{flex:1;overflow:auto;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:88%;padding:9px 12px;border-radius:10px;font-size:15px;line-height:1.45}
+.msg.me{align-self:flex-end;background:var(--red);color:#fff}
+.msg.bot{align-self:flex-start;background:var(--grey)}
+.msg.bot a{font-weight:600}
+.msg .rel{display:block;margin-top:6px;font-size:13px;color:var(--soft)}
+.chat-sugg{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 10px}
+.chat-sugg button{font:600 13px Inter,sans-serif;padding:5px 10px;border:1.5px solid var(--line);border-radius:999px;background:none;color:inherit;cursor:pointer}
+.chat-sugg button:hover{border-color:var(--red)}
+.chat-form{display:flex;gap:8px;padding:10px 16px;border-top:1px solid var(--grey)}
+.chat-form input{flex:1;font:inherit;font-size:15px;padding:9px 11px;border:2px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.chat-form .btn{padding:8px 14px;font-size:15px;cursor:pointer}
+.chat-note{font-size:12px;color:var(--soft);padding:0 16px 10px}
+@media(prefers-reduced-motion:no-preference){.chat:not([hidden]){animation:pop .15s ease-out}@keyframes pop{from{opacity:0;transform:translateY(8px)}}}
 footer{background:var(--grey);padding-block:28px;font-size:15px;color:var(--soft)}
 footer a{color:var(--ink)}
 </style>
@@ -112,9 +157,25 @@ footer a{color:var(--ink)}
     </div>
   </div>
 
-  <fieldset class="filters wrap"><legend>Show</legend><input type="radio" name="f" id="f-all" checked><label for="f-all">All</label><input type="radio" name="f" id="f-platform"><label for="f-platform">Platform</label><input type="radio" name="f" id="f-ai"><label for="f-ai">AI</label><input type="radio" name="f" id="f-security"><label for="f-security">Security</label><input type="radio" name="f" id="f-systems"><label for="f-systems">Systems</label><input type="radio" name="f" id="f-apps"><label for="f-apps">Apps and games</label><input type="radio" name="f" id="f-go"><label for="f-go">Go</label><input type="radio" name="f" id="f-cpp"><label for="f-cpp">C++</label><input type="radio" name="f" id="f-ts"><label for="f-ts">TypeScript</label></fieldset>
-
-  <section id="platform" class="wrap">
+  <div class="layout wrap">
+  <aside class="side" aria-label="Search and filters">
+    <details class="sidebox" open>
+    <summary>Search and filter</summary>
+    <form class="search" role="search" action="#">
+      <label for="q">Search projects</label>
+      <input id="q" type="search" placeholder="e.g. kubernetes, C++, agent" autocomplete="off">
+    </form>
+    <fieldset class="filters"><legend>Filter</legend><input type="radio" name="f" id="f-all" checked><label for="f-all">All</label><input type="radio" name="f" id="f-platform"><label for="f-platform">Platform</label><input type="radio" name="f" id="f-ai"><label for="f-ai">AI</label><input type="radio" name="f" id="f-security"><label for="f-security">Security</label><input type="radio" name="f" id="f-systems"><label for="f-systems">Systems</label><input type="radio" name="f" id="f-apps"><label for="f-apps">Apps and games</label><input type="radio" name="f" id="f-go"><label for="f-go">Go</label><input type="radio" name="f" id="f-cpp"><label for="f-cpp">C++</label><input type="radio" name="f" id="f-ts"><label for="f-ts">TypeScript</label></fieldset>
+    <p id="count" class="count" aria-live="polite"></p>
+    <nav class="toc" aria-label="Sections">
+      <p class="toc-h">On this page</p>
+      <a href="#platform">Platform and SRE</a><a href="#ai">AI</a><a href="#security">Security</a><a href="#systems">Systems</a><a href="#apps">Apps and games</a>
+    </nav>
+    </details>
+  </aside>
+  <div class="content">
+  <p id="empty" class="empty" hidden>No project matches. Try another word, pick "All", or <button type="button" class="linkbtn" data-open-chat>ask the assistant</button>.</p>
+  <section id="platform">
     <h2>Platform and SRE</h2>
     <p>A k3s homelab run like production: GitOps, pipelines, incident evidence and runbooks.</p>
     <ul class="grid">
@@ -133,7 +194,7 @@ footer a{color:var(--ink)}
     </ul>
   </section>
 
-  <section id="ai" class="wrap">
+  <section id="ai">
     <h2>AI with a hand on the brake</h2>
     <p>Agents and tools where a human or a deterministic check has the last word.</p>
     <ul class="grid">
@@ -146,7 +207,7 @@ footer a{color:var(--ink)}
     </ul>
   </section>
 
-  <section id="security" class="wrap">
+  <section id="security">
     <h2>Security</h2>
     <ul class="grid">
       <li class="go"><figure class="media flow" aria-label="How a lab session runs"><ol><li><b>Knowledge base</b><span>OSCP+ and PEN-200 notes</span></li><li><b>oscar CLI</b><span>one folder per engagement, scope enforced</span></li><li class=hot><b>Logged session</b><span>every command logged, report draft</span></li></ol></figure><h3><a href="https://github.com/Blacklotus89898/Oscar">Oscar</a></h3>
@@ -155,7 +216,7 @@ footer a{color:var(--ink)}
     </ul>
   </section>
 
-  <section id="systems" class="wrap">
+  <section id="systems">
     <h2>Close to the metal</h2>
     <ul class="grid">
       <li class="cpp"><figure class="media flow" aria-label="How the parts talk"><ol><li><b>Separate programs</b><span>each part of a robot is its own process</span></li><li><b>Shared memory</b><span>messages without a network hop</span></li><li class=hot><b>C++ library</b><span>a custom take on ROS</span></li></ol></figure><h3><a href="https://github.com/Blacklotus89898/InHouseROS">InHouseROS</a></h3>
@@ -170,7 +231,7 @@ footer a{color:var(--ink)}
     </ul>
   </section>
 
-  <section id="apps" class="wrap">
+  <section id="apps">
     <h2>Apps and games</h2>
     <ul class="grid">
       <li class="go ts"><figure class="media flow" aria-label="The learning loop"><ol><li><b>Read</b><span>real text, word-by-word translation</span></li><li><b>Mine</b><span>words into cards</span></li><li><b>Review</b><span>spaced repetition</span></li><li class=hot><b>Speak</b><span>pronunciation, tones, conversation</span></li></ol></figure><h3><a href="https://github.com/Blacklotus89898/Sprout">Sprout</a></h3>
@@ -184,9 +245,20 @@ footer a{color:var(--ink)}
         <span class="tag">GDScript · Game</span></li>
     </ul>
   </section>
+  </div>
+  </div>
 </main>
 <footer class="wrap">
   <p>Updated December 2026 · <a href="https://portfolio.blacklotus89898.ca/">portfolio.blacklotus89898.ca</a> · <a href="https://blacklotus89898.ca/">blacklotus89898.ca</a> · <a href="https://github.com/Blacklotus89898">GitHub</a></p>
 </footer>
+<button type="button" class="chat-fab" data-open-chat aria-controls="chat" aria-expanded="false">Ask a question</button>
+<section id="chat" class="chat" role="dialog" aria-modal="false" aria-labelledby="chat-h" hidden>
+  <header class="chat-top"><h2 id="chat-h">Ask about my work</h2><button type="button" class="chat-x" aria-label="Close">×</button></header>
+  <div class="chat-log" id="chat-log" aria-live="polite"></div>
+  <div class="chat-sugg" id="chat-sugg"></div>
+  <form class="chat-form" id="chat-form" action="#"><label class="sr" for="chat-in">Your question</label><input id="chat-in" autocomplete="off" placeholder="Ask about a project, skill or contact"><button class="btn">Send</button></form>
+  <p class="chat-note">Answers come from this page by keyword matching. No AI service, nothing is stored or sent.</p>
+</section>
+<script src="app.js" defer></script>
 </body>
 </html>
